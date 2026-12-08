@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { X } from "lucide-react";
 import { revealOnLoad } from "@/components/revealMotion";
 import MenuDrawer from "@/components/MenuDrawer";
 
@@ -19,6 +20,11 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
     const closeOnOutsideClick = (event: PointerEvent) => {
       const target = event.target;
       if (headerRef.current?.contains(target as Node)) return;
@@ -26,7 +32,11 @@ export default function Navbar() {
       setMenuOpen(false);
     };
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+    };
   }, [menuOpen]);
 
   return (
@@ -41,7 +51,7 @@ export default function Navbar() {
           </Link>
           <button
             ref={menuTriggerRef}
-            aria-label="Website Menu"
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuOpen}
             aria-haspopup="true"
             aria-controls="website-menu"
@@ -50,7 +60,11 @@ export default function Navbar() {
             type="button"
           >
             <span className="menu-button-label">Website Menu</span>
-            <Image className="mobile-menu-icon" src="/iconMenu2.svg" alt="" width={30} height={26} aria-hidden="true" />
+            {menuOpen ? (
+              <X className="mobile-menu-icon" size={24} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <Image className="mobile-menu-icon" src="/iconMenu2.svg" alt="" width={30} height={26} aria-hidden="true" />
+            )}
           </button>
           <MenuDrawer open={menuOpen} onClose={closeMenu} />
         </div>
