@@ -28,10 +28,13 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const lockPageScroll = window.matchMedia("(max-width: 600px)").matches;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    if (lockPageScroll) {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    }
 
     const closeOnOutsideClick = (event: PointerEvent) => {
       const target = event.target;
@@ -42,8 +45,10 @@ export default function Navbar() {
     document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsideClick);
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      document.body.style.overflow = previousBodyOverflow;
+      if (lockPageScroll) {
+        document.documentElement.style.overflow = previousHtmlOverflow;
+        document.body.style.overflow = previousBodyOverflow;
+      }
     };
   }, [menuOpen]);
 
