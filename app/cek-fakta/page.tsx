@@ -1,5 +1,5 @@
-import PlaceholderPage from "@/components/PlaceholderPage";
+import CekFaktaPageContent from "@/components/CekFaktaPageContent";
 
 export default function CekFaktaPage() {
-  return <PlaceholderPage title="Cek Fakta" description="Ruang belajar untuk memeriksa sumber, konteks, dan bukti sebelum membagikan informasi." />;
+  return <CekFaktaPageContent />;
 }

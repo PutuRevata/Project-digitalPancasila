@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { revealOnView } from "@/components/revealMotion";
 
@@ -52,7 +52,6 @@ export default function EtikaPageContent() {
           <p className="budaya-page-description">Dunia maya itu ruang bersama. Yuk, belajar tiga kebiasaan sederhana supaya kita bijak saat membaca, membagikan, dan berkomentar.</p>
           <a className="button-gold" href="#kebiasaan">Mulai Belajar <ArrowRight size={16} aria-hidden="true" /></a>
         </motion.div>
-        <a className="etika-scroll" href="#kebiasaan" aria-label="Lanjut ke kebiasaan kecil"><ChevronDown size={22} aria-hidden="true" /></a>
       </section>
 
       <section className="etika-habits" id="kebiasaan" aria-labelledby="kebiasaan-title">
