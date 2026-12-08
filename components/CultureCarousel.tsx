@@ -24,8 +24,8 @@ const slides = [
     image: "/images/culture-kecak.jpeg",
     alt: "Pertunjukan Tari Kecak dengan penari dan suasana panggung dramatis",
     position: "center 47%",
-    sila: "Sila 4",
-    nilai: "Banyak suara, satu irama musyawarah",
+    sila: "Sila 3",
+    nilai: "Banyak suara, satu irama kebersamaan",
   },
   {
     category: "Musik",
@@ -34,8 +34,8 @@ const slides = [
     image: "/images/culture-gamelan.jpeg",
     alt: "Pemain gamelan Bali memainkan instrumen tradisional bersama",
     position: "center 43%",
-    sila: "Sila 3 dan 4",
-    nilai: "Perbedaan pendapat tidak harus jadi pertengkaran",
+    sila: "Sila 3",
+    nilai: "Perbedaan bunyi membentuk harmoni bersama",
   },
   {
     category: "Kerajinan",
@@ -113,7 +113,7 @@ export default function CultureCarousel() {
         <div className="culture-carousel-actions">
           <div className="culture-slide-indicators" aria-label="Pilih slide">
             {slides.map((slide, index) => (
-              <button
+              <button suppressHydrationWarning
                 aria-current={activeSlide === index ? "true" : undefined}
                 aria-label={`Tampilkan ${slide.title}`}
                 className={`culture-indicator${activeSlide === index ? " is-active" : ""}`}
@@ -123,10 +123,10 @@ export default function CultureCarousel() {
               />
             ))}
           </div>
-          <button aria-label="Slide sebelumnya" className="culture-arrow" disabled={activeSlide === 0} onClick={() => goTo(activeSlide - 1)} type="button">
+          <button suppressHydrationWarning aria-label="Slide sebelumnya" className="culture-arrow" disabled={activeSlide === 0} onClick={() => goTo(activeSlide - 1)} type="button">
             <ChevronLeft size={19} strokeWidth={1.6} aria-hidden="true" />
           </button>
-          <button aria-label="Slide berikutnya" className="culture-arrow" disabled={activeSlide === slides.length - 1} onClick={() => goTo(activeSlide + 1)} type="button">
+          <button suppressHydrationWarning aria-label="Slide berikutnya" className="culture-arrow" disabled={activeSlide === slides.length - 1} onClick={() => goTo(activeSlide + 1)} type="button">
             <ChevronRight size={19} strokeWidth={1.6} aria-hidden="true" />
           </button>
         </div>

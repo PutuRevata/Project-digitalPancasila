@@ -161,7 +161,7 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
             <legend>Pilih komitmenmu</legend>
             {commitments.map((item, index) => (
               <motion.label key={`commitment-${index}`} className={`commitment-option${commitment === item ? " is-selected" : ""}`} {...revealOnView(reduceMotion, index * 0.06)}>
-                <input
+                <input suppressHydrationWarning
                   checked={commitment === item}
                   name="commitment"
                   onChange={() => {
@@ -179,7 +179,7 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
 
           <div className="commitment-name-field">
             <label htmlFor="commitment-name">Namamu</label>
-            <input
+            <input suppressHydrationWarning
               autoComplete="name"
               id="commitment-name"
               maxLength={32}
@@ -197,12 +197,12 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
 
           {page ? (
             <div className="commitment-page-actions">
-              <motion.button className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Unduh Kartu</motion.button>
-              <motion.button className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.24)} disabled={!name.trim()} onClick={shareCard} type="button">Bagikan</motion.button>
-              <motion.button className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.28)} disabled={!name.trim()} onClick={copyCaption} type="button">Salin Caption</motion.button>
+              <motion.button suppressHydrationWarning className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Unduh Kartu</motion.button>
+              <motion.button suppressHydrationWarning className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.24)} disabled={!name.trim()} onClick={shareCard} type="button">Bagikan</motion.button>
+              <motion.button suppressHydrationWarning className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.28)} disabled={!name.trim()} onClick={copyCaption} type="button">Salin Caption</motion.button>
             </div>
           ) : (
-            <motion.button className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Buat Kartu Komitmen</motion.button>
+            <motion.button suppressHydrationWarning className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Buat Kartu Komitmen</motion.button>
           )}
           <p className="commitment-status" aria-live="polite" role="status">
             {feedback || (downloaded ? "Kartu komitmen berhasil diunduh." : "")}

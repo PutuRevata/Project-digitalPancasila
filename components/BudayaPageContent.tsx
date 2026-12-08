@@ -120,7 +120,7 @@ export default function BudayaPageContent() {
               <div className="culture-room-copy">
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
-                <button
+                <button suppressHydrationWarning
                   aria-controls={selectedCulture?.id === card.id ? "culture-detail-dialog" : undefined}
                   aria-expanded={selectedCulture?.id === card.id}
                   className="culture-room-read"
@@ -174,7 +174,7 @@ export default function BudayaPageContent() {
               <div className="budaya-sharing-meta"><span>{String(index + 1).padStart(2, "0")}</span><p>{item.label}</p></div>
               <h3>{item.question}</h3>
               <p>{item.description}</p>
-              <button
+              <button suppressHydrationWarning
                 aria-controls={selectedQuestion?.label === item.label ? "sharing-detail-dialog" : undefined}
                 aria-expanded={selectedQuestion?.label === item.label}
                 className="text-link-button budaya-sharing-open"
@@ -221,7 +221,7 @@ export default function BudayaPageContent() {
                       className={`budaya-quiz-option${answer === choice ? " is-selected" : ""}`}
                       key={choice}
                     >
-                      <input
+                      <input suppressHydrationWarning
                         checked={answer === choice}
                         name={`quiz-${item.id}`}
                         onChange={() => setQuizAnswers((current) => ({ ...current, [item.id]: choice }))}
@@ -286,7 +286,7 @@ export default function BudayaPageContent() {
                   <p className="eyebrow">{selectedCulture.sila}</p>
                   <h2 id="culture-detail-title">{selectedCulture.title}</h2>
                 </div>
-                <button aria-label="Tutup penjelasan" className="culture-detail-close" onClick={() => setSelectedCulture(null)} ref={closeButton} type="button">
+                <button suppressHydrationWarning aria-label="Tutup penjelasan" className="culture-detail-close" onClick={() => setSelectedCulture(null)} ref={closeButton} type="button">
                   <X size={20} aria-hidden="true" />
                 </button>
               </div>
@@ -326,7 +326,7 @@ export default function BudayaPageContent() {
                   <p className="eyebrow">{String(sharingQuestions.indexOf(selectedQuestion) + 1).padStart(2, "0")} · {selectedQuestion.label}</p>
                   <h2 id="sharing-detail-title">{selectedQuestion.label}</h2>
                 </div>
-                <button aria-label="Tutup penjelasan" className="culture-detail-close" onClick={() => setSelectedQuestion(null)} ref={closeQuestionButton} type="button">
+                <button suppressHydrationWarning aria-label="Tutup penjelasan" className="culture-detail-close" onClick={() => setSelectedQuestion(null)} ref={closeQuestionButton} type="button">
                   <X size={20} aria-hidden="true" />
                 </button>
               </div>

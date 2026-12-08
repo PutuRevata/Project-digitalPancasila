@@ -33,8 +33,8 @@ export default function FactCheckSection() {
               <blockquote>“Gempa besar dan tsunami baru saja melanda Bali pada 14 Juli 2026.”</blockquote>
               <p className="fact-question">Menurutmu, klaim ini...</p>
               <div className="fact-choices" aria-label="Pilih jawabanmu">
-                <button aria-pressed={answer === "hoaks"} className="fact-choice" onClick={() => setAnswer("hoaks")} type="button">Hoaks</button>
-                <button aria-pressed={answer === "fakta"} className="fact-choice" onClick={() => setAnswer("fakta")} type="button">Fakta</button>
+                <button suppressHydrationWarning aria-pressed={answer === "hoaks"} className="fact-choice" onClick={() => setAnswer("hoaks")} type="button">Hoaks</button>
+                <button suppressHydrationWarning aria-pressed={answer === "fakta"} className="fact-choice" onClick={() => setAnswer("fakta")} type="button">Fakta</button>
               </div>
             </div>
 
@@ -59,7 +59,7 @@ export default function FactCheckSection() {
                   </ol>
                   <div className="fact-source-row">
                     <p>Sumber: <a className="fact-source-link" href="https://inp.polri.go.id/artikel/video-claims-of-earthquake-and-tsunami-in-bali-is-fake" target="_blank" rel="noopener noreferrer">INP Polri, 21 Juli 2026 (artikel berbahasa Inggris)</a></p>
-                    <button className="fact-retry" onClick={() => setAnswer(null)} type="button">Coba lagi</button>
+                    <button suppressHydrationWarning className="fact-retry" onClick={() => setAnswer(null)} type="button">Coba lagi</button>
                   </div>
                 </motion.div>
               )}

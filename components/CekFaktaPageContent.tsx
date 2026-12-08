@@ -208,7 +208,7 @@ export default function CekFaktaPageContent() {
                 <p className="cekfakta-claim-question">Menurutmu, klaim ini...</p>
                 <div className="cekfakta-claim-options" role="group" aria-label={`Pilih Hoaks atau Fakta untuk klaim ${index + 1}`}>
                   {(["hoaks", "fakta"] as const).map((choice) => (
-                    <button
+                    <button suppressHydrationWarning
                       aria-pressed={answer === choice}
                       className={`cekfakta-choice${answer === choice ? " is-selected" : ""}`}
                       key={choice}
@@ -249,7 +249,7 @@ export default function CekFaktaPageContent() {
               <div className="cekfakta-answer-options" role="radiogroup" aria-label="Pilihan jawaban">
                 {question.options.map((option, index) => (
                   <label className={`cekfakta-answer-option${selectedOption === index ? " is-selected" : ""}`} key={option}>
-                    <input
+                    <input suppressHydrationWarning
                       checked={selectedOption === index}
                       disabled={answerChecked}
                       name={`cekfakta-question-${questionIndex}`}
@@ -268,12 +268,12 @@ export default function CekFaktaPageContent() {
               )}
               <div className="cekfakta-quiz-actions">
                 {answerChecked ? (
-                  <button className="button-gold" onClick={advanceQuiz} type="button">
+                  <button suppressHydrationWarning className="button-gold" onClick={advanceQuiz} type="button">
                     {questionIndex === quizQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 ) : (
-                  <button className="button-gold" disabled={selectedOption === null} onClick={() => setAnswerChecked(true)} type="button">Periksa Jawaban</button>
+                  <button suppressHydrationWarning className="button-gold" disabled={selectedOption === null} onClick={() => setAnswerChecked(true)} type="button">Periksa Jawaban</button>
                 )}
               </div>
             </>
@@ -281,7 +281,7 @@ export default function CekFaktaPageContent() {
             <div className="cekfakta-quiz-complete" aria-live="polite">
               <h3>Kuis selesai.</h3>
               <p>Kamu sudah berlatih membaca sumber, konteks, dan tanda-tanda pesan yang perlu diperiksa.</p>
-              <button className="text-link-button" onClick={restartQuiz} type="button">Ulangi kuis</button>
+              <button suppressHydrationWarning className="text-link-button" onClick={restartQuiz} type="button">Ulangi kuis</button>
             </div>
           )}
         </motion.div>
