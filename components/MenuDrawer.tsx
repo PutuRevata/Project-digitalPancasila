@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 const links = [
   ["Beranda", "/"],
@@ -27,7 +28,9 @@ export default function MenuDrawer({ open, onClose }: MenuDrawerProps) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.nav
@@ -48,6 +51,7 @@ export default function MenuDrawer({ open, onClose }: MenuDrawerProps) {
           ))}
         </motion.nav>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

@@ -20,7 +20,10 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const closeOnOutsideClick = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+      const target = event.target;
+      if (headerRef.current?.contains(target as Node)) return;
+      if (target instanceof Element && target.closest("#website-menu")) return;
+      setMenuOpen(false);
     };
     document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
