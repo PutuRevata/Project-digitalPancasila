@@ -155,7 +155,8 @@ a { color: inherit; text-decoration: none; }
 .ethics-card-copy { grid-column: 1 / -1; }
 .ethics-card-copy h3 { margin: 0 0 8px; font-family: var(--font-display), Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1.2; }
 .ethics-card-copy p { max-width: 700px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
-.ethics-sila { display: inline-flex; width: 100%; min-height: 32px; align-items: center; margin-top: auto; padding: 0 11px; border: 1px solid rgb(28 25 23 / 88%); border-radius: 4px; background: rgb(28 25 23 / 88%); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ethics-sila { display: inline-flex; min-height: 32px; align-items: center; margin-top: 1px; padding: 0 11px; border: 1px solid rgb(28 25 23 / 88%); border-radius: 4px; background: rgb(28 25 23 / 88%); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ethics-card .ethics-sila { width: 100%; margin-top: auto; }
 .fact-section { width: 100%; background: #fff; }
 .fact-section-inner { display: grid; width: min(100% - 160px, 1280px); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(36px, 5vw, 72px); margin-inline: auto; padding-block: 80px; }
 .fact-intro { position: static; }
@@ -499,7 +500,7 @@ a { color: inherit; text-decoration: none; }
   .ethics-card { gap: 16px 12px; padding: 20px; }
   .ethics-number { font-size: 30px; }
   .ethics-card-copy h3 { font-size: 22px; }
-  .ethics-sila { justify-self: end; margin-top: -3px; }
+  .ethics-card .ethics-sila { justify-self: stretch; }
   .fact-section-inner { width: min(100% - 48px, 800px); grid-template-columns: 1fr; gap: 28px; padding-block: 64px; }
   .cekfakta-section { width: min(100% - 48px, 800px); padding-block: 64px; }
   .cekfakta-heading { margin-bottom: 28px; }
