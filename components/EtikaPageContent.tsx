@@ -61,7 +61,7 @@ export default function EtikaPageContent() {
         </motion.header>
         <div className="etika-habit-grid">
           {habits.map((habit, index) => (
-            <motion.article className="etika-habit-card" {...revealOnView(reduceMotion, index * 0.06)} key={habit.number}>
+            <motion.article key={`etika-habit-${habit.number}`} className="etika-habit-card" {...revealOnView(reduceMotion, index * 0.06)}>
               <div className="etika-card-meta"><span className="etika-card-number">{habit.number}</span><span className="etika-sila-tag">{habit.sila}</span></div>
               <h3>{habit.title}</h3>
               <p className="etika-card-description">{habit.description}</p>
@@ -79,7 +79,7 @@ export default function EtikaPageContent() {
           </motion.header>
           <div className="etika-principles-grid">
             {principles.map((principle, index) => (
-              <motion.article className="etika-principle-card" {...revealOnView(reduceMotion, index * 0.04)} key={principle.number}>
+              <motion.article key={`etika-principle-${principle.number}`} className="etika-principle-card" {...revealOnView(reduceMotion, index * 0.04)}>
                 <span className="etika-principle-number">{principle.number}</span>
                 <div><p className="etika-principle-label">Sila {Number(principle.number)}</p><h3>{principle.name}</h3></div>
                 <p className="etika-principle-action">{principle.action}</p>

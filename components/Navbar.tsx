@@ -62,6 +62,7 @@ export default function Navbar() {
             Pelajari Budaya
           </Link>
           <button
+            suppressHydrationWarning
             ref={menuTriggerRef}
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuOpen}

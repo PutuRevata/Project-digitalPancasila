@@ -183,7 +183,7 @@ export default function CekFaktaPageContent() {
         </div>
         <div className="cekfakta-steps-grid">
           {checkingSteps.map((step, index) => (
-            <motion.article className="cekfakta-step" {...revealOnView(Boolean(reduceMotion), index * 0.05)} key={step.number}>
+            <motion.article key={`cekfakta-step-${step.number}`} className="cekfakta-step" {...revealOnView(Boolean(reduceMotion), index * 0.05)}>
               <span className="cekfakta-step-number">{step.number}</span>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
@@ -202,7 +202,7 @@ export default function CekFaktaPageContent() {
             const answer = claimAnswers[claim.id];
             const isCorrect = answer === claim.answer;
             return (
-              <motion.article className="cekfakta-claim-card" {...revealOnView(Boolean(reduceMotion), index * 0.04)} key={claim.id}>
+              <motion.article key={`cekfakta-claim-${claim.id}`} className="cekfakta-claim-card" {...revealOnView(Boolean(reduceMotion), index * 0.04)}>
                 <p className="cekfakta-claim-label">{claim.label}</p>
                 <blockquote>{claim.statement}</blockquote>
                 <p className="cekfakta-claim-question">Menurutmu, klaim ini...</p>

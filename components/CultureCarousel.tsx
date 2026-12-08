@@ -146,7 +146,7 @@ export default function CultureCarousel() {
       >
         <div className="culture-carousel-track">
           {slides.map((slide, index) => (
-            <motion.article className={`culture-card${activeSlide === index ? " is-active" : ""}`} {...revealOnView(Boolean(reduceMotion), index * 0.06)} data-culture-slide key={slide.title} aria-roledescription="slide" aria-label={`${index + 1} dari ${slides.length}`}>
+            <motion.article key={`culture-slide-${slide.title}`} className={`culture-card${activeSlide === index ? " is-active" : ""}`} {...revealOnView(Boolean(reduceMotion), index * 0.06)} data-culture-slide aria-roledescription="slide" aria-label={`${index + 1} dari ${slides.length}`}>
               <div className="culture-card-image">
                 <Image alt={slide.alt} className="culture-image" draggable={false} fill priority={index === 0} sizes="(max-width: 640px) 88vw, (max-width: 1023px) 78vw, 72vw" src={slide.image} style={{ objectPosition: slide.position }} />
                 <aside className="culture-values-badge" aria-label={`${slide.sila}: ${slide.nilai}`}>

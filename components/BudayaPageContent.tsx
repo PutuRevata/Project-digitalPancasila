@@ -112,7 +112,7 @@ export default function BudayaPageContent() {
         </div>
         <div className="culture-room-grid">
           {cultureCards.map((card, index) => (
-            <motion.article className="culture-room-card" {...revealOnView(reduceMotion, index * 0.04)} key={card.id}>
+            <motion.article key={`culture-${card.id}`} className="culture-room-card" {...revealOnView(reduceMotion, index * 0.04)}>
               <div className="culture-room-cover">
                 <Image alt="" className="culture-room-image" fill sizes="(max-width: 600px) 88vw, (max-width: 1023px) 46vw, 27vw" src={card.image} />
                 <span className="ethics-sila culture-room-cover-sila">{card.sila}</span>
@@ -145,7 +145,7 @@ export default function BudayaPageContent() {
         </div>
         <div className="budaya-values-timeline">
           {silaValues.map((item, index) => (
-            <motion.article className={`budaya-value-item${index % 2 ? " is-reversed" : ""}`} {...revealOnView(reduceMotion, index * 0.04)} key={item.title}>
+            <motion.article key={`value-${item.title}`} className={`budaya-value-item${index % 2 ? " is-reversed" : ""}`} {...revealOnView(reduceMotion, index * 0.04)}>
               <span aria-hidden="true" className="budaya-value-marker">{index + 1}</span>
               <div className="budaya-value-card">
                 <p className="budaya-value-sila">Sila {index + 1}</p>
@@ -170,7 +170,7 @@ export default function BudayaPageContent() {
         </div>
         <div className="budaya-sharing-grid">
           {sharingQuestions.map((item, index) => (
-            <motion.article className="budaya-sharing-card" {...revealOnView(reduceMotion, index * 0.04)} key={item.label}>
+            <motion.article key={`sharing-${item.label}`} className="budaya-sharing-card" {...revealOnView(reduceMotion, index * 0.04)}>
               <div className="budaya-sharing-meta"><span>{String(index + 1).padStart(2, "0")}</span><p>{item.label}</p></div>
               <h3>{item.question}</h3>
               <p>{item.description}</p>
@@ -212,7 +212,7 @@ export default function BudayaPageContent() {
             const isCorrect = answer === item.answer;
 
             return (
-              <motion.article className="budaya-quiz-card" {...revealOnView(reduceMotion, index * 0.04)} key={item.id}>
+              <motion.article key={`quiz-${item.id}`} className="budaya-quiz-card" {...revealOnView(reduceMotion, index * 0.04)}>
                 <p className="budaya-quiz-number">{String(index + 1).padStart(2, "0")}</p>
                 <h3>“{item.statement}”</h3>
                 <div className="budaya-quiz-options" role="radiogroup" aria-label={`Pilih satu jawaban untuk klaim ${index + 1}`}>
