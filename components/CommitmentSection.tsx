@@ -43,14 +43,13 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
   const [feedback, setFeedback] = useState("");
   const reduceMotion = Boolean(useReducedMotion());
 
-  const downloadCard = async () => {
-    if (!name.trim()) return;
-
+  const createCardBlob = async () => {
+    if (!name.trim()) return null;
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
     const context = canvas.getContext("2d");
-    if (!context) return;
+    if (!context) return null;
 
     context.fillStyle = "#fbf9f5";
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -91,10 +90,22 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
     context.font = "400 22px Arial, sans-serif";
     context.fillText("#PancasilaDalamBudaya", 540, 1180);
 
+    return await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  };
+
+  const downloadBlob = (blob: Blob) => {
     const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
     link.download = "kartu-komitmen-pancasila.png";
-    link.href = canvas.toDataURL("image/png");
+    link.href = url;
     link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const downloadCard = async () => {
+    const blob = await createCardBlob();
+    if (!blob) return;
+    downloadBlob(blob);
     setDownloaded(true);
     setFeedback("Kartu komitmen berhasil diunduh.");
   };
@@ -104,12 +115,16 @@ export default function CommitmentSection({ page = false }: { page?: boolean }) 
   const shareCard = async () => {
     if (!name.trim()) return;
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "Komitmen bijak bermedia", text: getCaption() });
-        setFeedback("Caption siap dibagikan.");
+      const blob = await createCardBlob();
+      if (!blob) throw new Error("Kartu tidak dapat dibuat.");
+      const file = new File([blob], "kartu-komitmen-pancasila.png", { type: "image/png" });
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ title: "Komitmen bijak bermedia", text: getCaption(), files: [file] });
+        setFeedback("Kartu dan caption siap dibagikan.");
       } else {
+        downloadBlob(blob);
         await navigator.clipboard.writeText(getCaption());
-        setFeedback("Caption disalin. Kamu bisa membagikannya bersama kartu.");
+        setFeedback("Kartu diunduh dan caption disalin. Kamu bisa membagikan keduanya.");
       }
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
