@@ -496,10 +496,10 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
   .hero { padding-top: 68px; }
   .etika-page-hero { min-height: clamp(470px, 72svh, 660px); margin-top: 76px; }
-  .etika-hero-copy { width: calc(100% - 24px); padding-block: 48px; }
+  .etika-hero-copy { width: calc(100% - 40px); padding-block: 48px; }
   .etika-hero-copy h1 { font-size: clamp(52px, 13vw, 72px); }
   .etika-hero-copy .budaya-page-description { margin-top: 18px; font-size: 15px; line-height: 1.65; }
-  .etika-habits, .etika-principles-inner { width: calc(100% - 24px); padding-block: 48px; }
+  .etika-habits, .etika-principles-inner { width: calc(100% - 36px); padding-block: 48px; }
   .etika-section-heading { margin-bottom: 26px; }
   .etika-section-heading h2 { font-size: clamp(34px, 9vw, 42px); }
   .etika-section-heading > p:last-child { margin-top: 10px; font-size: 15px; }
@@ -521,7 +521,7 @@ a { color: inherit; text-decoration: none; }
   .etika-closing-copy h2 { left: auto; width: auto; transform: none; white-space: normal; }
   .etika-closing-copy .budaya-page-description { font-size: 15px; }
   .site-header { height: 68px; }
-  .nav-inner { padding-inline: 12px; }
+  .nav-inner { padding-inline: 18px; }
   .brand-mark { width: 174px; height: 46px; }
   .brand-mark { padding-left: 11px; padding-right: 0; }
   .brand-mark img { width: auto; height: 46px; }
@@ -568,7 +568,7 @@ a { color: inherit; text-decoration: none; }
   .culture-card-copy h3 { margin-bottom: 5px; font-size: 25px; }
   .culture-card-description { max-width: 300px; font-size: 12px; line-height: 1.45; }
   .heritage-section { padding-block: 48px; }
-  .ethics-section { padding: 48px 12px; }
+  .ethics-section { padding: 48px 18px; }
   .ethics-heading { margin-bottom: 22px; }
   .ethics-heading .eyebrow { margin-bottom: 12px; }
   .ethics-heading h2 { font-size: clamp(34px, 9vw, 42px); }
@@ -582,7 +582,7 @@ a { color: inherit; text-decoration: none; }
   .ethics-card-copy h3 { margin-bottom: 6px; font-size: 20px; }
   .ethics-card-copy p { font-size: 14px; line-height: 1.6; }
   .ethics-sila { min-height: 30px; font-size: 9px; }
-  .fact-section-inner { width: calc(100% - 24px); gap: 22px; padding-block: 48px; }
+  .fact-section-inner { width: calc(100% - 36px); gap: 22px; padding-block: 48px; }
   .fact-intro .eyebrow { margin-bottom: 12px; }
   .fact-intro h2 { font-size: clamp(36px, 9vw, 44px); }
   .fact-intro > p:last-child { margin-top: 10px; font-size: 15px; }
@@ -595,7 +595,7 @@ a { color: inherit; text-decoration: none; }
   .fact-source-row p { max-width: 230px; }
   .fact-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
   .fact-footer p { font-size: 15px; }
-  .commitment-inner { width: calc(100% - 24px); gap: 34px; padding-block: 48px; }
+  .commitment-inner { width: calc(100% - 36px); gap: 34px; padding-block: 48px; }
   .commitment-inner { min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .commitment-form-column, .commitment-preview-column { width: 100%; min-width: 0; }
   .commitment-form-column > .eyebrow { margin-bottom: 12px; }
@@ -611,9 +611,9 @@ a { color: inherit; text-decoration: none; }
   .commitment-preview-text { font-size: 14px; }
   .commitment-download { width: 100%; }
   .closing-section { padding-block: 48px; }
-  .closing-inner { width: calc(100% - 24px); padding-inline: 12px; }
+  .closing-inner { width: calc(100% - 36px); padding-inline: 18px; }
   .closing-inner h2 { margin-top: 0; font-size: clamp(36px, 9vw, 48px); }
-  .budaya-page-hero { width: calc(100% - 24px); min-height: clamp(470px, 72svh, 660px); margin-top: 76px; }
+  .budaya-page-hero { width: calc(100% - 36px); min-height: clamp(470px, 72svh, 660px); margin-top: 76px; }
   .budaya-closing-hero { min-height: clamp(440px, 65svh, 580px); margin: 0 auto 48px; }
   .home-closing-hero { min-height: clamp(440px, 65svh, 580px); margin: 48px auto; }
   .home-closing-copy { width: calc(100% - 40px); }
@@ -625,7 +625,7 @@ a { color: inherit; text-decoration: none; }
   .home-closing-copy h2 { font-size: clamp(34px, 8.5vw, 48px); white-space: normal; }
   .budaya-page-description { margin-top: 18px; font-size: 15px; line-height: 1.65; }
   .budaya-page-copy .button-gold { margin-top: 22px; }
-  .budaya-explore { width: calc(100% - 24px); padding-block: 48px; scroll-margin-top: 76px; }
+  .budaya-explore { width: calc(100% - 36px); padding-block: 48px; scroll-margin-top: 76px; }
   .budaya-explore-heading .eyebrow { margin-bottom: 12px; }
   .budaya-explore-heading .eyebrow { margin-bottom: 10px; }
   .budaya-explore-heading h2 { font-size: clamp(42px, 11vw, 54px); }
@@ -635,7 +635,7 @@ a { color: inherit; text-decoration: none; }
   .culture-room-copy { padding: 19px; }
   .culture-room-cover-sila { top: 13px; right: 13px; }
   .culture-room-copy h3 { font-size: 20px; }
-  .budaya-values { width: calc(100% - 24px); padding-block: 48px; }
+  .budaya-values { width: calc(100% - 36px); padding-block: 48px; }
   .budaya-values-heading h2 { font-size: clamp(34px, 9vw, 42px); }
   .budaya-values-heading > p:last-child { margin-top: 13px; font-size: 15px; }
   .budaya-values-timeline { margin-top: 28px; }
@@ -649,7 +649,7 @@ a { color: inherit; text-decoration: none; }
   .budaya-value-detail { margin-top: 16px; padding-top: 14px; }
   .budaya-value-detail h4 { font-size: 9px; }
   .budaya-value-detail p { font-size: 14px; }
-  .budaya-sharing { width: calc(100% - 24px); padding-block: 48px; }
+  .budaya-sharing { width: calc(100% - 36px); padding-block: 48px; }
   .budaya-sharing-heading { margin-bottom: 24px; }
   .budaya-sharing-heading .eyebrow { margin-bottom: 12px; }
   .budaya-sharing-heading h2 { font-size: clamp(34px, 9vw, 42px); }
@@ -663,7 +663,7 @@ a { color: inherit; text-decoration: none; }
   .budaya-sharing-guides { margin-top: 14px; }
   .budaya-sharing-guide h3 { font-size: 24px; }
   .budaya-sharing-guide ul { font-size: 14px; }
-  .budaya-quiz { width: calc(100% - 24px); padding-block: 48px; }
+  .budaya-quiz { width: calc(100% - 36px); padding-block: 48px; }
   .budaya-quiz-heading { margin-bottom: 24px; }
   .budaya-quiz-heading .eyebrow { margin-bottom: 12px; }
   .budaya-quiz-heading h2 { font-size: clamp(36px, 9vw, 46px); }
@@ -694,7 +694,7 @@ a { color: inherit; text-decoration: none; }
   .fact-footer .text-link-button { min-height: 40px; }
   .culture-slide-indicators { margin-right: 4px; }
   .culture-arrow { width: 42px; height: 42px; }
-  .site-footer { padding-inline: 12px; }
-  .issue-section, .culture-banner-section, .heritage-section, .fact-section-inner, .commitment-inner, .budaya-explore, .budaya-values, .budaya-sharing, .budaya-quiz, .etika-habits, .etika-principles-inner { width: calc(100% - 24px); margin-inline: auto; }
+  .site-footer { padding-inline: 18px; }
+  .issue-section, .culture-banner-section, .heritage-section, .fact-section-inner, .commitment-inner, .budaya-explore, .budaya-values, .budaya-sharing, .budaya-quiz, .etika-habits, .etika-principles-inner { width: calc(100% - 36px); margin-inline: auto; }
   .issue-section, .culture-banner-section, .heritage-section, .fact-section-inner, .commitment-inner, .budaya-explore, .budaya-values, .budaya-sharing, .budaya-quiz, .etika-habits, .etika-principles-inner { padding-block: 48px; }
 }
