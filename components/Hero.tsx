@@ -176,7 +176,7 @@ export default function Hero() {
             </motion.h1>
             <motion.p className="hero-subtitle" {...revealOnLoad(reduceMotion, 0.28)}>Yuk Pelajari Nilai Pancasila, Etika Pengelolaan Informasi, dan Seni-Budaya Lokal Khususnya di Bali</motion.p>
             <motion.div className="hero-actions" {...revealOnLoad(reduceMotion, 0.38)}>
-              <a className="button-gold" href="#isu">Mulai Menjelajah</a>
+              <Link className="button-gold" href="/budaya">Mulai Menjelajah</Link>
               <a className="button-outline" href="#isu">Lihat Isu yang Kami Angkat</a>
             </motion.div>
           </div>
@@ -193,6 +193,7 @@ export default function Hero() {
             {issues.map((issue) => (
               <motion.article key={`issue-${issue.number}`} {...revealOnView(reduceMotion, Number(issue.number) * 0.05)} className={`issue-item${openIssue === issue.number ? " is-open" : ""}`}>
               <button
+                suppressHydrationWarning
                 aria-expanded={openIssue === issue.number}
                 aria-controls={`issue-data-${issue.number}`}
                 className="issue-summary"
