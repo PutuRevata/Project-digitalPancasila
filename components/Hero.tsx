@@ -191,7 +191,7 @@ export default function Hero() {
         <div className="issue-content">
           <div className="issue-list">
             {issues.map((issue) => (
-              <motion.article {...revealOnView(reduceMotion, Number(issue.number) * 0.05)} className={`issue-item${openIssue === issue.number ? " is-open" : ""}`} key={issue.number}>
+              <motion.article key={`issue-${issue.number}`} {...revealOnView(reduceMotion, Number(issue.number) * 0.05)} className={`issue-item${openIssue === issue.number ? " is-open" : ""}`}>
               <button
                 aria-expanded={openIssue === issue.number}
                 aria-controls={`issue-data-${issue.number}`}

@@ -36,10 +36,11 @@ function drawWrappedText(
   return y + lineHeight;
 }
 
-export default function CommitmentSection() {
+export default function CommitmentSection({ page = false }: { page?: boolean }) {
   const [commitment, setCommitment] = useState<string>(commitments[0]);
   const [name, setName] = useState("");
   const [downloaded, setDownloaded] = useState(false);
+  const [feedback, setFeedback] = useState("");
   const reduceMotion = Boolean(useReducedMotion());
 
   const downloadCard = async () => {
@@ -95,12 +96,48 @@ export default function CommitmentSection() {
     link.href = canvas.toDataURL("image/png");
     link.click();
     setDownloaded(true);
+    setFeedback("Kartu komitmen berhasil diunduh.");
+  };
+
+  const getCaption = () => `${commitment}${name.trim() ? ` — ${name.trim()}` : ""}\n\n#PancasilaDalamBudaya`;
+
+  const shareCard = async () => {
+    if (!name.trim()) return;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Komitmen bijak bermedia", text: getCaption() });
+        setFeedback("Caption siap dibagikan.");
+      } else {
+        await navigator.clipboard.writeText(getCaption());
+        setFeedback("Caption disalin. Kamu bisa membagikannya bersama kartu.");
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      setFeedback("Caption belum bisa dibagikan. Coba salin caption.");
+    }
+  };
+
+  const copyCaption = async () => {
+    if (!name.trim()) return;
+    try {
+      await navigator.clipboard.writeText(getCaption());
+      setFeedback("Caption berhasil disalin.");
+    } catch {
+      setFeedback("Clipboard tidak tersedia di browser ini.");
+    }
   };
 
   return (
-    <section className="commitment-section" id="komitmen" aria-labelledby="commitment-title">
+    <section className={`commitment-section${page ? " commitment-page-form-section" : ""}`} id={page ? "buat-kartumu" : "komitmen"} aria-labelledby={page ? "commitment-page-title" : "commitment-title"}>
+      {page && (
+        <div className="commitment-page-heading">
+          <motion.p className="eyebrow" {...revealOnView(reduceMotion)}>BUAT KARTUMU</motion.p>
+          <motion.h2 id="commitment-page-title" {...revealOnView(reduceMotion, 0.06)}>Pilih Janjimu</motion.h2>
+          <motion.p {...revealOnView(reduceMotion, 0.12)}>Pilih satu komitmen, tulis namamu, lalu unduh kartunya. Namamu hanya tampil di layar ini dan tidak disimpan.</motion.p>
+        </div>
+      )}
       <div className="commitment-inner">
-        <motion.div className="commitment-form-column" {...revealOnView(reduceMotion)}>
+        <motion.div className={`commitment-form-column${page ? " commitment-page-form" : ""}`} {...revealOnView(reduceMotion)}>
           <p className="eyebrow">05 · KOMITMEN</p>
           <h2 id="commitment-title">Satu Janji Kecil, Dibagikan Bersama</h2>
           <p className="commitment-description">Pilih komitmen digitalmu, tuliskan namamu, lalu unduh kartunya dan bagikan ke Instagram atau TikTok. Kebiasaan baik menular lewat contoh.</p>
@@ -108,13 +145,14 @@ export default function CommitmentSection() {
           <fieldset className="commitment-options">
             <legend>Pilih komitmenmu</legend>
             {commitments.map((item, index) => (
-              <motion.label className={`commitment-option${commitment === item ? " is-selected" : ""}`} {...revealOnView(reduceMotion, index * 0.06)} key={item}>
+              <motion.label key={`commitment-${index}`} className={`commitment-option${commitment === item ? " is-selected" : ""}`} {...revealOnView(reduceMotion, index * 0.06)}>
                 <input
                   checked={commitment === item}
                   name="commitment"
                   onChange={() => {
                     setCommitment(item);
                     setDownloaded(false);
+                    setFeedback("");
                   }}
                   type="radio"
                   value={index}
@@ -133,6 +171,7 @@ export default function CommitmentSection() {
               onChange={(event) => {
                 setName(event.target.value);
                 setDownloaded(false);
+                setFeedback("");
               }}
               placeholder="Tulis namamu"
               type="text"
@@ -141,11 +180,17 @@ export default function CommitmentSection() {
             <p>Namamu hanya tampil di layar ini dan tidak disimpan.</p>
           </div>
 
-          <motion.button className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">
-            Buat Kartu Komitmen
-          </motion.button>
+          {page ? (
+            <div className="commitment-page-actions">
+              <motion.button className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Unduh Kartu</motion.button>
+              <motion.button className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.24)} disabled={!name.trim()} onClick={shareCard} type="button">Bagikan</motion.button>
+              <motion.button className="button-outline commitment-secondary-action" {...revealOnView(reduceMotion, 0.28)} disabled={!name.trim()} onClick={copyCaption} type="button">Salin Caption</motion.button>
+            </div>
+          ) : (
+            <motion.button className="button-gold commitment-download" {...revealOnView(reduceMotion, 0.2)} disabled={!name.trim()} onClick={downloadCard} type="button">Buat Kartu Komitmen</motion.button>
+          )}
           <p className="commitment-status" aria-live="polite" role="status">
-            {downloaded ? "Kartu komitmen berhasil diunduh." : ""}
+            {feedback || (downloaded ? "Kartu komitmen berhasil diunduh." : "")}
           </p>
         </motion.div>
 

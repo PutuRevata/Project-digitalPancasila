@@ -780,3 +780,70 @@ a { color: inherit; text-decoration: none; }
   .issue-section, .culture-banner-section, .heritage-section, .fact-section-inner, .commitment-inner, .budaya-explore, .budaya-values, .budaya-sharing, .budaya-quiz, .etika-habits, .etika-principles-inner { width: calc(100% - 36px); margin-inline: auto; }
   .issue-section, .culture-banner-section, .heritage-section, .fact-section-inner, .commitment-inner, .budaya-explore, .budaya-values, .budaya-sharing, .budaya-quiz, .etika-habits, .etika-principles-inner { padding-block: 48px; }
 }
+
+/* Komitmen page: editorial hero and restrained card treatments follow Budaya. */
+.komitmen-page { width: 100%; overflow: clip; background: #fff; }
+.komitmen-page-hero { margin-top: 88px; }
+.commitment-page-form-section { padding-top: 76px; }
+.commitment-page-heading { width: min(100% - 160px, 1280px); margin: 0 auto; text-align: center; }
+.commitment-page-heading .eyebrow, .komitmen-section-heading .eyebrow { margin: 0 0 15px; color: var(--gold-ink); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.commitment-page-heading > .eyebrow, .komitmen-section-heading > .eyebrow { display: none; }
+.commitment-page-heading h2, .komitmen-section-heading h2 { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(40px, 4.2vw, 56px); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+.commitment-page-heading > p:last-child, .komitmen-section-heading > p:last-child { max-width: 940px; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.commitment-page-form-section .commitment-inner { padding-top: 46px; }
+.commitment-page-form > .eyebrow, .commitment-page-form > h2, .commitment-page-form > .commitment-description { display: none; }
+.commitment-page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.commitment-page-actions .commitment-download { margin-top: 0; }
+.commitment-secondary-action { min-height: 50px; border-color: #d8d3ca; background: #fff; color: var(--foreground); }
+.commitment-secondary-action:hover:not(:disabled) { border-color: var(--foreground); background: #f8f7f4; }
+.commitment-secondary-action:disabled { cursor: not-allowed; opacity: .48; }
+.commitment-page-form .commitment-status { min-height: 22px; margin-top: 12px; font-size: 13px; }
+.komitmen-content-section { width: min(100% - 160px, 1280px); margin-inline: auto; padding-block: 80px; }
+.komitmen-section-heading { max-width: 1080px; margin: 0 auto; text-align: center; }
+.komitmen-section-heading h2 { font-size: clamp(40px, 4.2vw, 56px); }
+.komitmen-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 52px; }
+.komitmen-step-card { min-width: 0; padding: 25px 26px 27px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.komitmen-card-number { margin: 0; color: var(--gold-ink); font-family: var(--font-display), Georgia, serif; font-size: 42px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.komitmen-step-card h3, .komitmen-about-card h3 { margin: 21px 0 10px; font-family: var(--font-display), Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
+.komitmen-step-card > p:last-child, .komitmen-about-card > p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.komitmen-sharing-note, .komitmen-about-note { margin: 38px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; text-align: center; }
+.komitmen-about { padding-top: 60px; }
+.komitmen-about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 20px; margin-top: 46px; }
+.komitmen-about-card { min-width: 0; padding: 27px 28px 30px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.komitmen-about-card h3 { margin-top: 18px; }
+.komitmen-about-note { color: var(--foreground); font-weight: 600; }
+.komitmen-closing-hero { margin-top: 0; }
+
+@media (max-width: 1023px) {
+  .komitmen-page-hero { width: min(100% - 48px, 800px); min-height: 70svh; margin-top: 84px; }
+  .commitment-page-heading, .komitmen-content-section { width: min(100% - 48px, 800px); }
+  .commitment-page-form-section { padding-top: 60px; }
+  .commitment-page-form-section .commitment-inner { padding-top: 38px; }
+  .komitmen-content-section { padding-block: 64px; }
+  .komitmen-steps-grid { gap: 20px; }
+  .komitmen-about-grid { gap: 16px; }
+  .komitmen-about-card { padding: 23px 21px 25px; }
+  .komitmen-closing-hero { margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .komitmen-page-hero { width: calc(100% - 36px); min-height: clamp(470px, 72svh, 660px); margin-top: 76px; }
+  .commitment-page-heading, .komitmen-content-section { width: calc(100% - 36px); }
+  .commitment-page-form-section { padding-top: 48px; }
+  .commitment-page-heading h2, .komitmen-section-heading h2 { font-size: clamp(34px, 9vw, 42px); }
+  .commitment-page-heading > p:last-child, .komitmen-section-heading > p:last-child { margin-top: 15px; font-size: 15px; line-height: 1.65; }
+  .commitment-page-form-section .commitment-inner { width: calc(100% - 36px); padding-top: 32px; }
+  .commitment-page-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .commitment-page-actions .commitment-download { grid-column: 1 / -1; }
+  .commitment-secondary-action { width: 100%; padding-inline: 12px; font-size: 12px; }
+  .komitmen-content-section { padding-block: 48px; }
+  .komitmen-steps-grid, .komitmen-about-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 31px; }
+  .komitmen-step-card { padding-top: 18px; }
+  .komitmen-card-number { font-size: 36px; }
+  .komitmen-step-card h3, .komitmen-about-card h3 { margin-top: 15px; font-size: 23px; }
+  .komitmen-step-card > p:last-child, .komitmen-about-card > p:last-child { font-size: 14px; }
+  .komitmen-about-card { padding: 22px; }
+  .komitmen-sharing-note, .komitmen-about-note { margin-top: 26px; font-size: 13px; }
+  .komitmen-closing-hero { min-height: clamp(440px, 65svh, 580px); margin: 0 auto 48px; }
+  .komitmen-closing-hero .budaya-closing-copy h2 { font-size: clamp(38px, 10vw, 54px); }
+}
