@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="112" viewBox="0 0 284 112" fill="none">
+  <g stroke="#A8841A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 8c-7 8-11 15-11 23 0 6 4 10 11 12 7-2 11-6 11-12 0-8-4-15-11-23Z"/>
+    <path d="M128 30c-10 0-16 4-18 12 7 5 14 5 21 1M156 30c10 0 16 4 18 12-7 5-14 5-21 1"/>
+    <path d="M131 43c-10 2-15 8-14 16 8 3 15 1 20-6M153 43c10 2 15 8 14 16-8 3-15 1-20-6"/>
+    <path d="M136 48c-8 8-12 15-12 22 0 8 7 13 18 13s18-5 18-13c0-7-4-14-12-22M125 75c10 5 24 5 34 0M142 48v34"/>
+    <path d="M112 48c-8-7-16-9-23-6 2 8 7 13 16 15M172 48c8-7 16-9 23-6-2 8-7 13-16 15M113 58c-8-1-14 1-18 7 5 5 11 6 19 3M171 58c8-1 14 1 18 7-5 5-11 6-19 3"/>
+    <path d="M108 72c-6 1-10 4-12 9 5 3 10 2 15-2M176 72c6 1 10 4 12 9-5 3-10 2-15-2"/>
+  </g>
+  <text x="142" y="99" text-anchor="middle" fill="#1C1917" font-family="Georgia,serif" font-size="20" letter-spacing="3">PANCASILA</text>
+  <text x="142" y="109" text-anchor="middle" fill="#625B55" font-family="Arial,sans-serif" font-size="7" letter-spacing="2.4">DALAM BUDAYA</text>
+</svg>

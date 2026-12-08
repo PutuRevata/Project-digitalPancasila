@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.vercel/
+coverage/
+/Pancasila/
+/PancasilaNew/
+/anti-slop/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
