@@ -10,12 +10,20 @@ import MenuDrawer from "@/components/MenuDrawer";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     requestAnimationFrame(() => menuTriggerRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 4);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
   useEffect(() => {
@@ -40,7 +48,7 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className={`site-header${isScrolled ? " is-scrolled" : ""}`} ref={headerRef}>
       <motion.div className="nav-inner" {...revealOnLoad(reduceMotion, 0.04)}>
         <Link aria-label="Pancasila dalam Budaya, Beranda" className="brand-mark" href="/">
           <Image src="/images/site-logo.jpg" alt="Pancasila dalam Budaya" width={2172} height={450} priority />
