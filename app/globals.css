@@ -39,6 +39,10 @@ a { color: inherit; text-decoration: none; }
 .button-cta:hover { background: #fff; }
 .button-menu { background: #000; color: #fff; backdrop-filter: blur(12px); }
 .mobile-menu-icon { display: none; }
+.mobile-menu-line { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: transform .24s cubic-bezier(.2, .7, .2, 1), opacity .16s ease; transform-box: view-box; transform-origin: 14px 12px; }
+.mobile-menu-icon.is-open .mobile-menu-line-top { transform: translateY(7px) rotate(45deg); }
+.mobile-menu-icon.is-open .mobile-menu-line-middle { opacity: 0; transform: scaleX(.25); }
+.mobile-menu-icon.is-open .mobile-menu-line-bottom { transform: translateY(-7px) rotate(-45deg); }
 .button-menu:hover, .button-menu[aria-expanded="true"] { background: #1c1917; }
 .button-cta:focus:not(:focus-visible), .button-menu:focus:not(:focus-visible) { outline: none; }
 .button-cta:focus-visible, .button-menu:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
@@ -591,7 +595,7 @@ a { color: inherit; text-decoration: none; }
   .button-menu { width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; border: 0; border-radius: 4px; background: #fff; color: var(--foreground); }
   .button-menu:hover, .button-menu[aria-expanded="true"] { background: #fff; }
   .menu-button-label { display: none; }
-  .mobile-menu-icon { display: block; width: 30px; height: 26px; object-fit: contain; }
+  .mobile-menu-icon { display: block; width: 30px; height: 26px; overflow: visible; }
   .menu-dropdown { position: fixed; inset: 68px 0 0; display: flex; width: 100vw; height: auto; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 22px max(24px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: #fff; box-shadow: none; text-align: center; }
   .menu-dropdown .dropdown-label { margin: 4px 10px 20px; font-size: 10px; }
   .menu-dropdown a { position: relative; width: min(100%, 420px); min-height: 68px; justify-content: center; padding-inline: 36px; font-size: 21px; }

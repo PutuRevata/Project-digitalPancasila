@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
 import { revealOnLoad } from "@/components/revealMotion";
 import MenuDrawer from "@/components/MenuDrawer";
 
@@ -73,11 +72,11 @@ export default function Navbar() {
             type="button"
           >
             <span className="menu-button-label">Website Menu</span>
-            {menuOpen ? (
-              <X className="mobile-menu-icon" size={24} strokeWidth={2} aria-hidden="true" />
-            ) : (
-              <Image className="mobile-menu-icon" src="/iconMenu2.svg" alt="" width={30} height={26} aria-hidden="true" />
-            )}
+            <svg className={`mobile-menu-icon${menuOpen ? " is-open" : ""}`} viewBox="0 0 28 24" fill="none" aria-hidden="true">
+              <path className="mobile-menu-line mobile-menu-line-top" d="M3 5H25" />
+              <path className="mobile-menu-line mobile-menu-line-middle" d="M7 12H21" />
+              <path className="mobile-menu-line mobile-menu-line-bottom" d="M3 19H25" />
+            </svg>
           </button>
           <MenuDrawer open={menuOpen} onClose={closeMenu} />
         </div>
