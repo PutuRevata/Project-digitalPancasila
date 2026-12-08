@@ -533,7 +533,7 @@ a { color: inherit; text-decoration: none; }
   .button-menu:hover, .button-menu[aria-expanded="true"] { background: #fff; }
   .menu-button-label { display: none; }
   .mobile-menu-icon { display: block; width: 30px; height: 26px; object-fit: contain; }
-  .menu-dropdown { position: fixed; inset: 68px 0 0; display: flex; width: 100vw; height: calc(100svh - 68px); flex-direction: column; align-items: center; justify-content: center; gap: 0; overflow-y: auto; padding: 24px 22px max(24px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: #fff; box-shadow: none; text-align: center; }
+  .menu-dropdown { position: fixed; inset: 68px 0 0; display: flex; width: 100vw; height: auto; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 22px max(24px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: #fff; box-shadow: none; text-align: center; }
   .menu-dropdown .dropdown-label { margin: 4px 10px 20px; font-size: 10px; }
   .menu-dropdown a { position: relative; width: min(100%, 420px); min-height: 68px; justify-content: center; padding-inline: 36px; font-size: 21px; }
   .menu-dropdown a svg { position: absolute; right: 10px; }
