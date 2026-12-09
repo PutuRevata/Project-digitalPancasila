@@ -12,6 +12,7 @@ const description = "Jejak Nilai, Etika, dan Kearifan Bali di Dunia Digital";
 export const metadata: Metadata = {
   title: "Pancasila dalam Budaya",
   description,
+  icons: { icon: "/logo-mark.png", shortcut: "/logo-mark.png", apple: "/logo-mark.png" },
   openGraph: { title: "Pancasila dalam Budaya", description, type: "website", locale: "id_ID" },
 };
 
