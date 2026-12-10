@@ -261,6 +261,7 @@ export default function Hero() {
           <div>
             <motion.p className="eyebrow" {...revealOnView(reduceMotion)}>02 · BUDAYA</motion.p>
             <motion.h2 id="heritage-title" {...revealOnView(reduceMotion, 0.08)}>Warisan yang Mengajarkan Cara Hidup Bersama</motion.h2>
+            <motion.p className="heritage-description" {...revealOnView(reduceMotion, 0.12)}>Di balik setiap tradisi Bali, tersimpan nilai tentang kebersamaan, keharmonisan, dan rasa saling menghargai. Dari kuliner hingga kesenian, mari mengenali bagaimana warisan budaya mengajarkan kita hidup berdampingan dalam keberagaman.</motion.p>
           </div>
           <motion.div className="heritage-intro" {...revealOnView(reduceMotion, 0.15)}>
             <Link className="text-link-button" href="/budaya">Jelajahi Budaya</Link>
