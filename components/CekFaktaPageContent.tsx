@@ -136,10 +136,13 @@ export default function CekFaktaPageContent() {
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [answerChecked, setAnswerChecked] = useState(false);
   const [quizFinished, setQuizFinished] = useState(false);
+  const [quizScore, setQuizScore] = useState(0);
   const question = quizQuestions[questionIndex];
   const correctAnswer = selectedOption === question.answer;
 
   const advanceQuiz = () => {
+    const nextScore = quizScore + (correctAnswer ? 1 : 0);
+    setQuizScore(nextScore);
     if (questionIndex === quizQuestions.length - 1) {
       setQuizFinished(true);
       return;
@@ -154,6 +157,7 @@ export default function CekFaktaPageContent() {
     setSelectedOption(null);
     setAnswerChecked(false);
     setQuizFinished(false);
+    setQuizScore(0);
   };
 
   return (
@@ -279,8 +283,8 @@ export default function CekFaktaPageContent() {
             </>
           ) : (
             <div className="cekfakta-quiz-complete" aria-live="polite">
-              <h3>Kuis selesai.</h3>
-              <p>Kamu sudah berlatih membaca sumber, konteks, dan tanda-tanda pesan yang perlu diperiksa.</p>
+              <h3>Kuis selesai! Skormu {quizScore} dari {quizQuestions.length}.</h3>
+              <p>{quizScore === quizQuestions.length ? "Mantap, kamu jeli memeriksa informasi." : "Terus biasakan memeriksa sumber, konteks, dan tanda-tanda pesan sebelum membagikannya."}</p>
               <button suppressHydrationWarning className="text-link-button" onClick={restartQuiz} type="button">Ulangi kuis</button>
             </div>
           )}
